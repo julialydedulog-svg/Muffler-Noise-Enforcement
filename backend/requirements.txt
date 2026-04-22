@@ -1,0 +1,8 @@
+fastapi
+uvicorn[standard]
+opencv-python
+ultralytics
+paddleocr
+paddlepaddle
+numpy
+python-multipart

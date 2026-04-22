@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --green: #00ff41;
+    --green-dim: #00cc33;
+    --green-dark: #003b00;
+  }
+
+  body {
+    @apply bg-[#020d02] text-green-300;
+    font-family: 'Courier New', Courier, monospace;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #020d02;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #00cc33;
+    border-radius: 3px;
+  }
+}
+
+@layer utilities {
+  .glow {
+    text-shadow: 0 0 8px #00ff41, 0 0 20px #00cc33;
+  }
+  .glow-sm {
+    text-shadow: 0 0 4px #00ff41;
+  }
+  .glow-border {
+    box-shadow: 0 0 8px #00cc3344, inset 0 0 8px #00cc3310;
+  }
+  .glow-border-strong {
+    box-shadow: 0 0 16px #00ff4166, inset 0 0 12px #00ff4115;
+  }
+  .scanlines {
+    position: relative;
+  }
+  .scanlines::after {
+    content: '';
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 0, 0, 0.08) 2px,
+      rgba(0, 0, 0, 0.08) 4px
+    );
+    z-index: 10;
+    border-radius: inherit;
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes slide-in-from-top-2 {
+  from { transform: translateY(-0.5rem); }
+  to   { transform: translateY(0); }
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  92%       { opacity: 1; }
+  93%       { opacity: 0.7; }
+  94%       { opacity: 1; }
+  96%       { opacity: 0.85; }
+  97%       { opacity: 1; }
+}
+
+.animate-in {
+  animation: fade-in 0.3s ease, slide-in-from-top-2 0.3s ease;
+}
+
+.animate-flicker {
+  animation: flicker 4s infinite;
+}
